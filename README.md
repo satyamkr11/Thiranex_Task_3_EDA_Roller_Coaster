@@ -1,52 +1,36 @@
-# Thiranex Task 3 – Exploratory Data Analysis
+# 🎢 Thiranex Internship — Task 3
+## Exploratory Data Analysis | Roller Coaster Dataset
 
-## 📊 Project Overview
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)](https://matplotlib.org/)
+[![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
 
-This project focuses on Exploratory Data Analysis (EDA) using a roller coaster dataset. The goal is to discover patterns, trends, and relationships through statistical analysis and data visualization.
+A focused Exploratory Data Analysis project completed for the Thiranex Internship — Task 3.
 
-## 🎯 Objectives
+The project investigates roller coaster speed, height, types, manufacturers, locations, and relationships between numerical features through statistical analysis and visualization.
 
-- Understand the structure of the dataset.
-- Analyze missing values and data quality.
-- Generate statistical summaries.
-- Explore roller coaster speed, height, types, and manufacturers.
-- Identify relationships between numerical features.
-- Present insights through visualizations.
+### 🔎 Analysis
+- Dataset structure and data quality
+- Missing values and duplicates
+- Statistical summaries
+- Manufacturer and status analysis
+- Speed and height distributions
+- Height vs. speed relationships
+- Correlation analysis
+- Location analysis
+- Roller coaster type comparison
+- Key findings and conclusions
 
-## 🛠️ Technologies Used
+### 🛠️ Stack
+Python · Pandas · Matplotlib · Seaborn · Google Colab
 
-- Python
-- Pandas
-- Matplotlib
-- Seaborn
-- Google Colab
+### 📁 Files
+- Thiranex_Task_3_EDA_Roller_Coaster.ipynb — complete analysis
+- coaster_db.csv — dataset
 
-## 📁 Files Included
+### 👨‍💻 Author
+**Satyam Kumar Singh**  
+B.Tech AI & ML — 3rd Year
 
-- `Thiranex_Task_3_EDA_Roller_Coaster.ipynb` – Complete EDA notebook.
-- `coaster_db.csv` – Dataset used for analysis.
-
-## 📈 Analysis Performed
-
-1. Dataset inspection
-2. Missing-value analysis
-3. Data cleaning
-4. Statistical analysis
-5. Status distribution
-6. Manufacturer analysis
-7. Speed distribution
-8. Height vs Speed analysis
-9. Correlation heatmap
-10. Location analysis
-11. Roller coaster type comparison
-12. Key findings and conclusion
-
-## 👨‍💻 Author
-
-**Satyam Kumar Singh**
-
-B.Tech AI & ML – 3rd Year
-
-## 📌 Project
-
-Thiranex Task 3 – EDA Project
+> Thiranex Internship • Task 3 • EDA
