@@ -1,6 +1,11 @@
 # 🎢 Thiranex Internship — Task 3
 ## Roller Coaster Exploratory Data Analysis
 
+## Quick access
+
+- **[Open the EDA notebook](Thiranex_Task_3_EDA_Roller_Coaster.ipynb)**
+- **[View the included dataset](coaster_db.csv)**
+
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?logo=matplotlib&logoColor=white)](https://matplotlib.org/)
