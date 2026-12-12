@@ -1,69 +1,41 @@
-# 🎢 Thiranex Internship — Task 3
-## Roller Coaster Exploratory Data Analysis
+# Roller coaster exploratory data analysis
 
-## Quick access
+**Thiranex Internship · Task 3** · Satyam Kumar Singh
 
-- **[Open the EDA notebook](Thiranex_Task_3_EDA_Roller_Coaster.ipynb)**
-- **[View the included dataset](coaster_db.csv)**
+An exploratory analysis of speed, height, manufacturer, location, and ride status. The [original notebook](Thiranex_Task_3_EDA_Roller_Coaster.ipynb) remains available. The [reproducible notebook](Coaster_Analysis_Reproducible.ipynb) and CLI correct a height-coverage issue and make sample sizes visible alongside correlations.
 
-[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?logo=matplotlib&logoColor=white)](https://matplotlib.org/)
-[![Google Colab](https://img.shields.io/badge/Google%20Colab-Notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
+## Verified findings
 
-An exploratory data analysis project completed as part of the **Thiranex Internship — Task 3**.
+| Metric | Result |
+| --- | ---: |
+| Bundled source rows × columns | 1,087 × 56 |
+| Exact duplicate rows | 0 |
+| Rows flagged by shared name + location + opening date | 59 |
+| Usable positive heights, before → after normalization | 171 → 965 |
+| Coasters with both a usable height and speed | 904 |
+| Height–speed Pearson r, full paired sample | 0.3125 |
+| Height–speed Spearman ρ, full paired sample | 0.8546 |
+| Pearson r without the largest recorded height, n = 903 | 0.8617 |
+| Median recorded speed, n = 937 | 49.7 mph |
 
-The project examines roller coaster characteristics and uses statistical analysis and visualization to uncover patterns across speed, height, manufacturers, locations, status, and ride types.
+The supplied ``height_ft`` is populated for meter-tagged rows but missing for feet-tagged rows. The new analysis retains feet measurements and converts meters using 1 ft = 0.3048 m. It does not silently remove the influential 3,937-ft value recorded for Smoky Mountain Alpine Coaster: the main result retains it, and a labelled sensitivity check reports the association without it. Formula Rossa is the fastest in this snapshot, not necessarily a current global record.
 
-## 🎯 Objectives
+![Height and speed scatterplot with logarithmic height axis, and Pearson matrix with per-pair sample sizes](docs/coaster_relationships.png)
 
-- Understand the structure and quality of the dataset
-- Analyse missing values and duplicates
-- Explore numerical and categorical variables
-- Compare roller coaster speed and height
-- Study relationships between numerical features
-- Analyse manufacturers, locations, types, and operational status
-- Communicate findings through clear visualizations
+## Workflow and limits
 
-## 🔬 Analysis Workflow
+CSV → source quality checks → exact deduplication → unit normalization → descriptive tables → pairwise correlations and sample counts → visualization and sensitivity check.
 
-**Inspect → Clean → Explore → Visualize → Interpret**
+The 59 rows with repeated complete ride keys are flagged but retained: repeated identifiers alone do not justify deleting versions or reopenings. Correlation uses available pairs and is descriptive, not causal. Missingness is uneven (122 heights, 150 speeds, 725 G-force measurements after cleaning), and the unusual alpine height may represent a different measurement convention. The original snapshot is not a current operational inventory.
 
-- Dataset overview and data-quality checks
-- Descriptive statistics
-- Missing-value and duplicate analysis
-- Manufacturer and status analysis
-- Speed and height distributions
-- Height vs. speed relationship
-- Correlation analysis
-- Location and coaster-type analysis
-- Final observations and conclusions
+Input: [coaster_db.csv](coaster_db.csv), preserved from the original project. A likely upstream source is [Rob Mulla’s Roller Coaster Database](https://www.kaggle.com/datasets/robikscube/rollercoaster-database); the exact upstream version and data license were not independently verified. See the repository [license](LICENSE) and verify dataset reuse terms separately.
 
-## 🛠️ Tech Stack
+## Reproduce
 
-Python · Pandas · NumPy · Matplotlib · Seaborn · Google Colab
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python coaster_analysis.py coaster_db.csv --out outputs
+```
 
-## 📁 Repository Contents
-
-- `Thiranex_Task_3_EDA_Roller_Coaster.ipynb` — complete analysis notebook
-- `coaster_db.csv` — project dataset
-- `README.md` — project documentation
-
-## 🚀 Run the Project
-
-Open the notebook in Google Colab or Jupyter Notebook and run the cells from top to bottom.
-
-## 💡 Skills Demonstrated
-
-Data Cleaning · Exploratory Data Analysis · Statistical Analysis · Data Visualization · Feature Relationships · Business-style Data Interpretation
-
-## 👨‍💻 Author
-
-**Satyam Kumar Singh**  
-B.Tech — Artificial Intelligence & Machine Learning
-
-[GitHub](https://github.com/satyamkr11)
-
----
-
-**Thiranex Internship · Task 3 · EDA**
+Tested with Python 3.13 and the bundled dataset. The output directory contains the quality report, Pearson correlations and paired counts, category frequencies, and chart. To run the new notebook in Jupyter or Colab, use the repository as the working directory and install ``requirements.txt`` in the notebook kernel.
